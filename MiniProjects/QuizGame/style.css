@@ -1,0 +1,202 @@
+/* ----------------------------- ROOT VARIABLES ----------------------------- */
+:root {
+  --primary-color: #e86a33;
+  --primary-hover: #d45b28;
+  /* Backgrounds */
+  --body-bg: #f5efe6;
+  --container-bg: #ffffff;
+  --answer-bg: #f8f0e5;
+  --answer-hover-bg: #eadbc8;
+  --progress-bg: #f8f0e5;
+
+  /* Borders */
+  --answer-border: #eadbc8;
+  --answer-hover-border: #dac0ae;
+
+  /* Text */
+  --text-dark: #333;
+  --text-gray: #666;
+
+  /* Correct / Incorrect states */
+  --correct-bg: #e6fff0;
+  --correct-border: #a3f0c4;
+  --correct-text: #28a745;
+
+  --incorrect-bg: #fff0f0;
+  --incorrect-border: #ffbdbd;
+  --incorrect-text: #dc3345;
+}
+
+/* ------------------------------ GLOBAL RESET ------------------------------ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--body-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+  font-family: sans-serif;
+}
+
+.container {
+  background-color: var(--container-bg);
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 600px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* --------------------------------- SCREENS -------------------------------- */
+.screen {
+  display: none;
+  padding: 2rem;
+  text-align: center;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* ------------------------------ start screen ------------------------------ */
+#start-screen h1 {
+  color: var(--primary-color);
+  margin-bottom: 20px;
+  font-size: 2.5rem;
+}
+#start-screen p {
+  color: var(--text-gray);
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+}
+.quiz-header {
+  margin-bottom: 1rem;
+  color: var(--text-dark);
+  line-height: 1.4;
+}
+
+.quiz-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  margin-bottom: 10px;
+  color: var(--text-dark);
+}
+
+.answer-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.answer-btn {
+  background-color: var(--answer-bg);
+  color: var(--text-dark);
+  border: 2px solid var(--answer-border);
+  padding: 1rem;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+.answer-btn:hover {
+  background-color: var(--answer-hover-bg);
+  border-color: var(--answer-hover-border);
+}
+
+.answer-btn.correct {
+  background-color: var(--correct-bg);
+  border-color: var(--correct-border);
+  color: var(--correct-text);
+}
+
+.answer-btn.incorrect {
+  background-color: var(--incorrect-bg);
+  border-color: var(--incorrect-border);
+  color: var(--incorrect-text);
+}
+
+/* ----------------------------- progress bar ------------------------------- */
+.progress-bar {
+  height: 10px;
+  background-color: var(--progress-bg);
+  border-radius: 5px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.progress {
+  height: 100%;
+  background-color: var(--primary-color);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+/* ------------------------------ result screen ------------------------------ */
+#result-screen h1 {
+  color: var(--primary-color);
+  margin-bottom: 30px;
+}
+
+.result-info {
+  background-color: var(--answer-bg);
+  border-radius: 10px;
+  padding: 30px;
+  margin-bottom: 30px;
+}
+
+.result-info p {
+  font-size: 1.2rem;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+}
+
+#result-message {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+button:hover {
+  background-color: var(--primary-hover);
+}
+
+/* ------------------------------- Media Query ------------------------------ */
+/* below 500px make it mobile */
+
+@media (max-width: 500px) {
+  /* till 500px and lower , use below style */
+  .screen {
+    padding: 1rem;
+  }
+  #start-screen h1 {
+    font-size: 2rem;
+  }
+  #question-text {
+    font-size: 1.3rem;
+  }
+  .answer-btn {
+    padding: 12px;
+  }
+  button {
+    padding: 12px 25px;
+    font-size: 1rem;
+  }
+}
