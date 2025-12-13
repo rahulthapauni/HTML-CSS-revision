@@ -14,25 +14,25 @@ const maxScoreSpan = document.getElementById("max-score");
 const resultMessage = document.getElementById("result-message");
 const restartButton = document.getElementById("restart-btn");
 const progresBar = document.getElementById("progress");
-console.log("startScreen:", startScreen);
-console.log("quizScreen:", quizScreen);
-console.log("resultScreen:", resultScreen);
+// console.log("startScreen:", startScreen);
+// console.log("quizScreen:", quizScreen);
+// console.log("resultScreen:", resultScreen);
 
-console.log("startButton:", startButton);
-console.log("questionText:", questionText);
-console.log("answerContainer:", answerContainer);
+// console.log("startButton:", startButton);
+// console.log("questionText:", questionText);
+// console.log("answerContainer:", answerContainer);
 
-console.log("currentQuestionSpan:", currentQuestionSpan);
-console.log("totalQuestionSpan:", totalQuestionSpan);
+// console.log("currentQuestionSpan:", currentQuestionSpan);
+// console.log("totalQuestionSpan:", totalQuestionSpan);
 
-console.log("scoreSpan:", scoreSpan);
-console.log("finalScoreSpan:", finalScoreSpan);
-console.log("maxScoreSpan:", maxScoreSpan);
+// console.log("scoreSpan:", scoreSpan);
+// console.log("finalScoreSpan:", finalScoreSpan);
+// console.log("maxScoreSpan:", maxScoreSpan);
 
-console.log("resultMessage:", resultMessage);
-console.log("restartButton:", restartButton);
+// console.log("resultMessage:", resultMessage);
+// console.log("restartButton:", restartButton);
 
-console.log("progressBar:", progresBar);
+// console.log("progressBar:", progresBar);
 
 // question array
 // const demo = {
@@ -120,6 +120,9 @@ function startQuiz() {
 }
 
 function showQuestion() {
+  console.log(Array.from(answerContainer.children));
+  console.log(answerContainer.children);
+
   answerDisabled = false;
 
   const currentQuestion = quizQuestions[currentQuestionIndex];
@@ -138,7 +141,7 @@ function showQuestion() {
     button.classList.add("answer-btn");
 
     //TODO: check later what does it mean
-    //what is dataset ? It is a property of the buttonelement that allows you to store custom data.
+    //what is dataset ? It is a property of the button element that allows you to store custom data. data-correctanswer
 
     button.dataset.correctanswer = answer.correct;
 
@@ -152,7 +155,8 @@ function selectAnswer(event) {
   answerDisabled = true;
   const selelctedButton = event.target;
   const isCorrect = selelctedButton.dataset.correctanswer === "true";
-
+  // answerContainer.children is HTMLCollection it give array of htmlelement like [button, button, button, button]
+  // Array.from(answerContainer.children) convert the collection to array to iterate using loop
   Array.from(answerContainer.children).forEach((button) => {
     if (button.dataset.correctanswer === "true") button.classList.add("correct");
     else button.classList.add("incorrect");

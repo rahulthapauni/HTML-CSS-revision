@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Color Palette Generator</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Color Palette Generator</h1>
+      <!-- reload icon  Generate Palette button -->
+      <button id="generate-btn"><i class="fas fa-sync-alt"></i>Generate Palette</button>
+      <div class="palette-container">
+        <!-- color box-->
+        <!--
+            color box
+            color-code copy-icon 
+        -->
+
+        <!-- color box1 structure-->
+        <div class="color-box" data-locked="false" data-locked="false">
+          <!-- 
+          1. 
+            Each color card must know 2 things:
+            1.Its current color
+            2.Whether it is locked or unlocked -->
+
+          <div class="color" style="background-color: #e1f5fe"></div>
+          <div class="color-info">
+            <span class="hex-value">#c0c915</span>
+            <!-- LOCK / UNLOCK ICON -->
+            <i class="fas fa-lock-open lock-btn" title="Lock/Unlock"></i>
+            <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
+          </div>
+        </div>
+        <!-- color box2 structure-->
+        <div class="color-box" data-locked="false">
+          <div class="color" style="background-color: #c0c915"></div>
+          <div class="color-info">
+            <span class="hex-value">#c0c915</span>
+            <!-- LOCK / UNLOCK ICON -->
+            <i class="fas fa-lock-open lock-btn" title="Lock/Unlock"></i>
+            <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
+          </div>
+        </div>
+        <!-- color box3 structure-->
+        <div class="color-box" data-locked="false">
+          <div class="color" style="background-color: #09d242"></div>
+          <div class="color-info">
+            <span class="hex-value">#c0c915</span>
+            <!-- LOCK / UNLOCK ICON -->
+            <i class="fas fa-lock-open lock-btn" title="Lock/Unlock"></i>
+            <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
+          </div>
+        </div>
+        <!-- color box4 structure-->
+        <div class="color-box" data-locked="false">
+          <div class="color" style="background-color: #0837b9"></div>
+          <div class="color-info">
+            <span class="hex-value">#c0c915</span>
+            <!-- LOCK / UNLOCK ICON -->
+            <i class="fas fa-lock-open lock-btn" title="Lock/Unlock"></i>
+            <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
+          </div>
+        </div>
+        <!-- color box5 structure-->
+        <div class="color-box" data-locked="false">
+          <div class="color" style="background-color: #b310aa"></div>
+          <div class="color-info">
+            <span class="hex-value">#c0c915</span>
+            <!-- LOCK / UNLOCK ICON -->
+            <i class="fas fa-lock-open lock-btn" title="Lock/Unlock"></i>
+            <i class="far fa-copy copy-btn" title="Copy to clipboard"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
